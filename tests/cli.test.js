@@ -34,6 +34,26 @@ describe('Interfaz de línea de comandos', () => {
     expect(ejecutar(['listar', 'completada'], gestor)).toBe('No hay tareas');
   });
 
+  test('CP-17 permite crear un título que empieza con "--" usando el separador "--" (DEF-01)', () => {
+    expect(ejecutar(['crear', '--', '--urgente'], gestor)).toBe('Tarea creada: #1 [pendiente] (media) --urgente');
+    expect(ejecutar(['crear', '--prioridad', 'alta', '--', '--otra'], gestor)).toBe(
+      'Tarea creada: #2 [pendiente] (alta) --otra'
+    );
+    // sin el separador sigue siendo una opción desconocida
+    expect(() => ejecutar(['crear', '--urgente'], gestor)).toThrow(/Opción desconocida/);
+  });
+
+  test('CN-18 rechaza argumentos sobrantes sin ejecutar nada (DEF-02)', () => {
+    ejecutar(['crear', 'A'], gestor);
+    ejecutar(['crear', 'B'], gestor);
+    expect(() => ejecutar(['eliminar', '1', '2'], gestor)).toThrow(/Sobran argumentos: 2/);
+    expect(() => ejecutar(['ver', '1', '2'], gestor)).toThrow(/Sobran argumentos/);
+    expect(() => ejecutar(['listar', 'pendiente', 'otro'], gestor)).toThrow(/Sobran argumentos/);
+    expect(() => ejecutar(['estado', '1', 'completada', 'x'], gestor)).toThrow(/Sobran argumentos/);
+    expect(() => ejecutar(['eliminar'], gestor)).toThrow(/Falta el id/);
+    expect(gestor.listar()).toHaveLength(2); // no se borró nada
+  });
+
   test('CN-18 un comando desconocido o ausente muestra un error con la ayuda', () => {
     expect(() => ejecutar(['borrar', '1'], gestor)).toThrow(ErrorValidacion);
     expect(() => ejecutar([], gestor)).toThrow(/Uso:/);

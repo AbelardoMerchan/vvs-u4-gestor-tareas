@@ -19,6 +19,9 @@ La fuente de datos para las métricas es `docs/defectos.json`.
 | Evidencia | `evidencias/ejecucion-manual-inicial.txt` |
 | Causa | `leerOpciones` trata como opción cualquier argumento que empieza con `--` y no admite el separador `--` |
 | Impacto | Un título legítimo no se puede registrar desde la terminal. La API (`GestorTareas.crear`) no tiene el problema |
+| Corrección | `leerOpciones` reconoce `--` como separador: lo que va después se toma como texto. Uso: `crear -- "--urgente"` |
+| Verificación | CP-17 (prueba nueva) falla antes y pasa después (`evidencias/regresion-antes-de-corregir.txt`); la reejecución manual está en `evidencias/ejecucion-manual.txt` |
+| Estado | Cerrado el 2026-12-06 |
 
 ## DEF-02 - Argumentos sobrantes ignorados en silencio
 
@@ -33,10 +36,13 @@ La fuente de datos para las métricas es `docs/defectos.json`.
 | Evidencia | `evidencias/ejecucion-manual-inicial.txt` |
 | Causa | `ejecutar` solo lee `resto[0]` (y `resto[1]` en `estado`) y no comprueba cuántos argumentos llegaron |
 | Impacto | Alguien que cree borrar dos tareas con un solo comando solo borra una y no se entera; es un mensaje engañoso en una operación destructiva |
+| Corrección | Nueva función `exigirArgumentos`: cada comando comprueba cuántos argumentos recibe y muestra `Sobran argumentos: ...` sin ejecutar nada |
+| Verificación | CN-18 (prueba nueva) falla antes y pasa después (`evidencias/regresion-antes-de-corregir.txt`); la reejecución manual está en `evidencias/ejecucion-manual.txt` |
+| Estado | Cerrado el 2026-12-06 |
 
 ## Resumen
 
 | ID | Severidad | Estado |
 |----|-----------|--------|
-| DEF-01 | Baja | Abierto |
-| DEF-02 | Media | Abierto |
+| DEF-01 | Baja | Cerrado |
+| DEF-02 | Media | Cerrado |

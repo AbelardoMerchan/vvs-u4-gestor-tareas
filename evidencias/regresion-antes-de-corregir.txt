@@ -1,0 +1,49 @@
+# Pruebas de regresión nuevas (CP-17 y CN-18) ejecutadas contra la CLI SIN corregir
+$ npx jest --runInBand --verbose tests/cli.test.js
+FAIL tests/cli.test.js
+  Interfaz de línea de comandos
+    ✓ CP-17 crea tareas y las lista, también por estado (8 ms)
+    ✕ CP-17 permite crear un título que empieza con "--" usando el separador "--" (DEF-01) (1 ms)
+    ✕ CN-18 rechaza argumentos sobrantes sin ejecutar nada (DEF-02) (3 ms)
+    ✓ CN-18 un comando desconocido o ausente muestra un error con la ayuda (2 ms)
+    ✓ CN-18 datos que faltan o están mal escritos se rechazan con mensajes claros (13 ms)
+
+  ● Interfaz de línea de comandos › CP-17 permite crear un título que empieza con "--" usando el separador "--" (DEF-01)
+
+    ErrorValidacion: Opción desconocida: --
+
+      29 |       const nombre = args[i].slice(2);
+      30 |       if (nombre !== 'descripcion' && nombre !== 'prioridad') {
+    > 31 |         throw new ErrorValidacion('Opción desconocida: ' + args[i]);
+         |               ^
+      32 |       }
+      33 |       if (i + 1 >= args.length) {
+      34 |         throw new ErrorValidacion('Falta el valor de ' + args[i]);
+
+      at leerOpciones (src/cli.js:31:15)
+      at leerOpciones (src/cli.js:57:42)
+      at Object.ejecutar (tests/cli.test.js:38:12)
+
+  ● Interfaz de línea de comandos › CN-18 rechaza argumentos sobrantes sin ejecutar nada (DEF-02)
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /Sobran argumentos: 2/
+
+    Received function did not throw
+
+      47 |     ejecutar(['crear', 'A'], gestor);
+      48 |     ejecutar(['crear', 'B'], gestor);
+    > 49 |     expect(() => ejecutar(['eliminar', '1', '2'], gestor)).toThrow(/Sobran argumentos: 2/);
+         |                                                            ^
+      50 |     expect(() => ejecutar(['ver', '1', '2'], gestor)).toThrow(/Sobran argumentos/);
+      51 |     expect(() => ejecutar(['listar', 'pendiente', 'otro'], gestor)).toThrow(/Sobran argumentos/);
+      52 |     expect(() => ejecutar(['estado', '1', 'completada', 'x'], gestor)).toThrow(/Sobran argumentos/);
+
+      at Object.toThrow (tests/cli.test.js:49:60)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        0.402 s, estimated 1 s
+Ran all test suites matching tests/cli.test.js.

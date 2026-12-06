@@ -6,7 +6,8 @@
     "requisito": "RQ-01",
     "caso": "CM-19 (parte exploratoria)",
     "detectado": "2026-12-06",
-    "estado": "abierto"
+    "estado": "cerrado",
+    "cerrado": "2026-12-06"
   },
   {
     "id": "DEF-02",
@@ -15,6 +16,7 @@
     "requisito": "RQ-07",
     "caso": "CM-19 (parte exploratoria)",
     "detectado": "2026-12-06",
-    "estado": "abierto"
+    "estado": "cerrado",
+    "cerrado": "2026-12-06"
   }
 ]

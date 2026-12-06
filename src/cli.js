@@ -24,8 +24,11 @@ function formatear(tarea) {
 function leerOpciones(args) {
   const posicionales = [];
   const opciones = {};
+  let soloPosicionales = false; // después de "--" todo se toma como texto, no como opción
   for (let i = 0; i < args.length; i++) {
-    if (args[i].startsWith('--')) {
+    if (!soloPosicionales && args[i] === '--') {
+      soloPosicionales = true;
+    } else if (!soloPosicionales && args[i].startsWith('--')) {
       const nombre = args[i].slice(2);
       if (nombre !== 'descripcion' && nombre !== 'prioridad') {
         throw new ErrorValidacion('Opción desconocida: ' + args[i]);
@@ -42,10 +45,17 @@ function leerOpciones(args) {
   return { posicionales, opciones };
 }
 
-function leerId(texto) {
-  if (texto === undefined) {
-    throw new ErrorValidacion('Falta el id de la tarea');
+// Comprueba que haya entre minimo y maximo argumentos; avisa si sobran en vez de ignorarlos
+function exigirArgumentos(args, minimo, maximo, mensajeFalta) {
+  if (args.length < minimo) {
+    throw new ErrorValidacion(mensajeFalta);
   }
+  if (args.length > maximo) {
+    throw new ErrorValidacion('Sobran argumentos: ' + args.slice(maximo).join(' '));
+  }
+}
+
+function leerId(texto) {
   return /^\d+$/.test(texto) ? Number(texto) : NaN;
 }
 
@@ -66,10 +76,12 @@ function ejecutar(argumentos, gestor) {
       return 'Tarea creada: ' + formatear(tarea);
     }
     case 'listar': {
+      exigirArgumentos(resto, 0, 1);
       const tareas = gestor.listar(resto[0] === undefined ? {} : { estado: resto[0] });
       return tareas.length === 0 ? 'No hay tareas' : tareas.map(formatear).join('\n');
     }
     case 'ver': {
+      exigirArgumentos(resto, 1, 1, 'Falta el id de la tarea');
       const t = gestor.obtener(leerId(resto[0]));
       return [
         formatear(t),
@@ -79,12 +91,11 @@ function ejecutar(argumentos, gestor) {
       ].join('\n');
     }
     case 'estado': {
-      if (resto.length !== 2) {
-        throw new ErrorValidacion('Uso: estado <id> <nuevo estado>');
-      }
+      exigirArgumentos(resto, 2, 2, 'Uso: estado <id> <nuevo estado>');
       return 'Estado actualizado: ' + formatear(gestor.actualizarEstado(leerId(resto[0]), resto[1]));
     }
     case 'eliminar':
+      exigirArgumentos(resto, 1, 1, 'Falta el id de la tarea');
       return 'Tarea eliminada: ' + formatear(gestor.eliminar(leerId(resto[0])));
     default:
       throw new ErrorValidacion(
