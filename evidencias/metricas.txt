@@ -1,0 +1,43 @@
+MÉTRICAS DE CALIDAD - Gestor de tareas
+
+Casos planificados: 21 (automatizados: 18)
+Casos ejecutados: 20 | aprobados: 20 | fallidos: 0 | no ejecutados: 1
+Porcentaje de casos aprobados (sobre ejecutados): 100 %
+Porcentaje de casos aprobados (sobre planificados): 95.2 %
+Tasa de ejecución (ejecutados / planificados): 95.2 %
+Operaciones básicas cubiertas: 4 de 4 (100 %)
+
+Defectos registrados: 2
+Defectos abiertos por severidad: crítica 0, alta 0, media 0, baja 0
+
+Cobertura de código (src/): sentencias 95.18 %, ramas 89.79 %, funciones 97.14 %, líneas 95.02 %
+
+Criterios de aceptación:
+  CA-1 Operaciones básicas cubiertas = 100 % -> 100 % -> CUMPLE
+  CA-2 Defectos críticos abiertos = 0 -> 0 -> CUMPLE
+  CA-3 Casos aprobados >= 80 % de los ejecutados -> 100 % -> CUMPLE
+  CA-4 Tasa de ejecución >= 90 % -> 95.2 % -> CUMPLE
+  CA-5 Cobertura de sentencias y líneas >= 80 % -> 95.18 % / 95.02 % -> CUMPLE
+
+Estado por caso:
+  CP-01: aprobado
+  CP-02: aprobado
+  CP-03: aprobado
+  CP-04: aprobado
+  CP-05: aprobado
+  CP-06: aprobado
+  CN-07: aprobado
+  CN-08: aprobado
+  CN-09: aprobado
+  CN-10: aprobado
+  CN-11: aprobado
+  CN-12: aprobado
+  CN-13: aprobado
+  CR-14: aprobado
+  CR-15: aprobado
+  CR-16: aprobado
+  CP-17: aprobado
+  CN-18: aprobado
+  CM-19: aprobado
+  CM-20: aprobado
+  CM-21: no_ejecutado

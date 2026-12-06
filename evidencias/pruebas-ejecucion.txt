@@ -1,0 +1,67 @@
+# Ejecución de las pruebas automatizadas - 2026-12-06T23:24:57.741Z
+# Node v22.23.5 en linux
+
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |   95.18 |    89.79 |   97.14 |   95.02 |                   
+ almacen.js    |     100 |      100 |     100 |     100 |                   
+ cli.js        |   85.71 |       80 |   83.33 |   85.45 | 108-116,121       
+ errores.js    |     100 |      100 |     100 |     100 |                   
+ gestor.js     |     100 |      100 |     100 |     100 |                   
+ validacion.js |   97.43 |    96.77 |     100 |   97.43 | 35                
+---------------|---------|----------|---------|---------|-------------------
+PASS tests/cli.test.js
+  Interfaz de línea de comandos
+    ✓ CP-17 crea tareas y las lista, también por estado (7 ms)
+    ✓ CP-17 permite crear un título que empieza con "--" usando el separador "--" (DEF-01) (4 ms)
+    ✓ CN-18 rechaza argumentos sobrantes sin ejecutar nada (DEF-02) (3 ms)
+    ✓ CN-18 un comando desconocido o ausente muestra un error con la ayuda (2 ms)
+    ✓ CN-18 datos que faltan o están mal escritos se rechazan con mensajes claros (7 ms)
+
+PASS tests/gestor.test.js
+  Crear y consultar
+    ✓ CP-01 crea una tarea válida con estado pendiente e id 1 (2 ms)
+    ✓ CP-01 usa prioridad media y descripción vacía cuando no se indican (1 ms)
+    ✓ CP-02 consulta una tarea por su id (2 ms)
+    ✓ CP-03 lista todas las tareas y filtra por estado (2 ms)
+    ✓ CP-03 listar con un estado inválido lanza ErrorValidacion (1 ms)
+  Actualizar estado
+    ✓ CP-04 permite pendiente a en_progreso, a completada y reabrir a pendiente (2 ms)
+    ✓ CP-04 cambia la fecha de actualización pero no la de creación (1 ms)
+    ✓ CN-10 rechaza transiciones no permitidas y el mismo estado (2 ms)
+  Eliminar
+    ✓ CP-05 elimina una tarea existente y deja las demás (2 ms)
+    ✓ CN-13 un id eliminado no se vuelve a asignar (2 ms)
+  Errores por id
+    ✓ CN-11 un id inexistente lanza ErrorNoEncontrado al consultar, actualizar y eliminar (2 ms)
+    ✓ CN-11 un id inválido se rechaza antes de buscar (1 ms)
+    ✓ CN-11 si el estado es inválido se informa antes de buscar la tarea (1 ms)
+  Persistencia
+    ✓ CP-06 las tareas se conservan al crear un gestor nuevo con el mismo archivo (2 ms)
+    ✓ CP-06 los datos inválidos no llegan al archivo (1 ms)
+    ✓ CP-06 el gestor no devuelve referencias a sus datos internos
+
+PASS tests/validacion.test.js
+  Validación de datos
+    ✓ CN-07 rechaza títulos vacíos, solo espacios o que no son texto (3 ms)
+    ✓ CN-08 respeta los límites de longitud del título y de la descripción (1 ms)
+    ✓ CN-09 rechaza estado o prioridad fuera del catálogo (1 ms)
+    ✓ CN-12 rechaza ids inválidos: texto, cero, negativo y decimal (2 ms)
+
+PASS tests/almacen.test.js
+  Almacén JSON
+    ✓ CR-16 si el archivo no existe empieza con una lista vacía (2 ms)
+    ✓ CR-14 con el archivo dañado y un respaldo válido restaura los datos (1 ms)
+    ✓ CR-15 con el archivo y el respaldo dañados informa el error y no sobrescribe nada (1 ms)
+    ✓ CR-15 un archivo con JSON válido pero formato incorrecto también se considera dañado (2 ms)
+    ✓ CR-14 guardar con el archivo principal dañado no pisa un respaldo bueno (1 ms)
+    ✓ no deja archivos temporales después de guardar (1 ms)
+    ✓ un error al escribir se informa como ErrorPersistencia (1 ms)
+
+Test Suites: 4 passed, 4 total
+Tests:       32 passed, 32 total
+Snapshots:   0 total
+Time:        0.67 s, estimated 1 s
+Ran all test suites.
+Test results written to: evidencias/resultados-jest.json

@@ -1,0 +1,81 @@
+{
+  "estados": {
+    "CP-01": "aprobado",
+    "CP-02": "aprobado",
+    "CP-03": "aprobado",
+    "CP-04": "aprobado",
+    "CP-05": "aprobado",
+    "CP-06": "aprobado",
+    "CN-07": "aprobado",
+    "CN-08": "aprobado",
+    "CN-09": "aprobado",
+    "CN-10": "aprobado",
+    "CN-11": "aprobado",
+    "CN-12": "aprobado",
+    "CN-13": "aprobado",
+    "CR-14": "aprobado",
+    "CR-15": "aprobado",
+    "CR-16": "aprobado",
+    "CP-17": "aprobado",
+    "CN-18": "aprobado",
+    "CM-19": "aprobado",
+    "CM-20": "aprobado",
+    "CM-21": "no_ejecutado"
+  },
+  "planificados": 21,
+  "automatizados": 18,
+  "ejecutados": 20,
+  "aprobados": 20,
+  "fallidos": 0,
+  "noEjecutados": 1,
+  "porcentajeAprobadosSobreEjecutados": 100,
+  "porcentajeAprobadosSobrePlanificados": 95.2,
+  "tasaEjecucion": 95.2,
+  "operacionesCubiertas": 4,
+  "porcentajeOperacionesCubiertas": 100,
+  "defectosRegistrados": 2,
+  "defectosAbiertosPorSeveridad": {
+    "crítica": 0,
+    "alta": 0,
+    "media": 0,
+    "baja": 0
+  },
+  "cobertura": {
+    "sentencias": 95.18,
+    "ramas": 89.79,
+    "funciones": 97.14,
+    "lineas": 95.02
+  },
+  "criterios": [
+    {
+      "id": "CA-1",
+      "texto": "Operaciones básicas cubiertas = 100 %",
+      "valor": "100 %",
+      "cumple": true
+    },
+    {
+      "id": "CA-2",
+      "texto": "Defectos críticos abiertos = 0",
+      "valor": "0",
+      "cumple": true
+    },
+    {
+      "id": "CA-3",
+      "texto": "Casos aprobados >= 80 % de los ejecutados",
+      "valor": "100 %",
+      "cumple": true
+    },
+    {
+      "id": "CA-4",
+      "texto": "Tasa de ejecución >= 90 %",
+      "valor": "95.2 %",
+      "cumple": true
+    },
+    {
+      "id": "CA-5",
+      "texto": "Cobertura de sentencias y líneas >= 80 %",
+      "valor": "95.18 % / 95.02 %",
+      "cumple": true
+    }
+  ]
+}

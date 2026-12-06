@@ -1,0 +1,213 @@
+# CM-19 Recorrido manual de la CLI (cada comando es un proceso nuevo; carpeta de trabajo vacía; final)
+
+$ node src/cli.js listar
+No hay tareas
+(código de salida: 0)
+
+$ node src/cli.js crear "Estudiar para el examen" --prioridad alta --descripcion "Unidad 4"
+Tarea creada: #1 [pendiente] (alta) Estudiar para el examen
+(código de salida: 0)
+
+$ node src/cli.js crear "Lavar la ropa"
+Tarea creada: #2 [pendiente] (media) Lavar la ropa
+(código de salida: 0)
+
+$ node src/cli.js crear "Pagar el internet" --prioridad baja
+Tarea creada: #3 [pendiente] (baja) Pagar el internet
+(código de salida: 0)
+
+$ node src/cli.js listar
+#1 [pendiente] (alta) Estudiar para el examen
+#2 [pendiente] (media) Lavar la ropa
+#3 [pendiente] (baja) Pagar el internet
+(código de salida: 0)
+
+$ node src/cli.js listar pendiente
+#1 [pendiente] (alta) Estudiar para el examen
+#2 [pendiente] (media) Lavar la ropa
+#3 [pendiente] (baja) Pagar el internet
+(código de salida: 0)
+
+$ node src/cli.js ver 1
+#1 [pendiente] (alta) Estudiar para el examen
+Descripción: Unidad 4
+Creada: 2026-12-06T23:24:52.899Z
+Actualizada: 2026-12-06T23:24:52.899Z
+(código de salida: 0)
+
+$ node src/cli.js estado 1 en_progreso
+Estado actualizado: #1 [en_progreso] (alta) Estudiar para el examen
+(código de salida: 0)
+
+$ node src/cli.js estado 1 completada
+Estado actualizado: #1 [completada] (alta) Estudiar para el examen
+(código de salida: 0)
+
+$ node src/cli.js estado 1 en_progreso
+Error: No se puede pasar de "completada" a "en_progreso"
+(código de salida: 1)
+
+$ node src/cli.js estado 2 completada
+Estado actualizado: #2 [completada] (media) Lavar la ropa
+(código de salida: 0)
+
+$ node src/cli.js listar completada
+#1 [completada] (alta) Estudiar para el examen
+#2 [completada] (media) Lavar la ropa
+(código de salida: 0)
+
+$ node src/cli.js eliminar 3
+Tarea eliminada: #3 [pendiente] (baja) Pagar el internet
+(código de salida: 0)
+
+$ node src/cli.js ver 3
+Error: No existe una tarea con id 3
+(código de salida: 1)
+
+$ node src/cli.js crear "Tarea nueva después de eliminar"
+Tarea creada: #4 [pendiente] (media) Tarea nueva después de eliminar
+(código de salida: 0)
+
+$ node src/cli.js listar
+#1 [completada] (alta) Estudiar para el examen
+#2 [completada] (media) Lavar la ropa
+#4 [pendiente] (media) Tarea nueva después de eliminar
+(código de salida: 0)
+
+# Pruebas de errores desde la terminal
+
+$ node src/cli.js crear ""
+Error: El título no puede estar vacío
+(código de salida: 1)
+
+$ node src/cli.js crear "   "
+Error: El título no puede estar vacío
+(código de salida: 1)
+
+$ node src/cli.js crear Tarea --prioridad urgente
+Error: La prioridad debe ser una de: baja, media, alta
+(código de salida: 1)
+
+$ node src/cli.js estado 1 terminada
+Error: El estado debe ser uno de: pendiente, en_progreso, completada
+(código de salida: 1)
+
+$ node src/cli.js ver abc
+Error: El id debe ser un número entero positivo
+(código de salida: 1)
+
+$ node src/cli.js ver 1.5
+Error: El id debe ser un número entero positivo
+(código de salida: 1)
+
+$ node src/cli.js eliminar 99
+Error: No existe una tarea con id 99
+(código de salida: 1)
+
+$ node src/cli.js borrar 1
+Error: Comando desconocido: borrar
+
+Uso: node src/cli.js <comando> [argumentos]
+
+Comandos:
+  crear "<título>" [--descripcion "<texto>"] [--prioridad baja|media|alta]
+  listar [pendiente|en_progreso|completada]
+  ver <id>
+  estado <id> <pendiente|en_progreso|completada>
+  eliminar <id>
+
+El archivo de datos es ./datos/tareas.json o el que indique la variable TAREAS_ARCHIVO.
+(código de salida: 1)
+
+$ node src/cli.js crear "Título con ñ, tildes y emoji ✅"
+Tarea creada: #5 [pendiente] (media) Título con ñ, tildes y emoji ✅
+(código de salida: 0)
+
+# Pruebas exploratorias con casos poco comunes
+
+$ node src/cli.js crear "--urgente"
+Error: Opción desconocida: --urgente
+(código de salida: 1)
+
+$ node src/cli.js crear -- "--urgente"
+Tarea creada: #6 [pendiente] (media) --urgente
+(código de salida: 0)
+
+$ node src/cli.js ver 1 2
+Error: Sobran argumentos: 2
+(código de salida: 1)
+
+$ node src/cli.js listar pendiente sobrante
+Error: Sobran argumentos: sobrante
+(código de salida: 1)
+
+$ node src/cli.js eliminar 5 6
+Error: Sobran argumentos: 6
+(código de salida: 1)
+
+$ node src/cli.js listar
+#1 [completada] (alta) Estudiar para el examen
+#2 [completada] (media) Lavar la ropa
+#4 [pendiente] (media) Tarea nueva después de eliminar
+#5 [pendiente] (media) Título con ñ, tildes y emoji ✅
+#6 [pendiente] (media) --urgente
+(código de salida: 0)
+
+# CM-20 Inspección manual del archivo JSON
+
+$ ls datos
+tareas.json
+tareas.json.bak
+
+$ cat datos/tareas.json
+{
+  "siguienteId": 7,
+  "tareas": [
+    {
+      "id": 1,
+      "titulo": "Estudiar para el examen",
+      "descripcion": "Unidad 4",
+      "prioridad": "alta",
+      "estado": "completada",
+      "creada": "2026-12-06T23:24:52.899Z",
+      "actualizada": "2026-12-06T23:24:53.111Z"
+    },
+    {
+      "id": 2,
+      "titulo": "Lavar la ropa",
+      "descripcion": "",
+      "prioridad": "media",
+      "estado": "completada",
+      "creada": "2026-12-06T23:24:52.930Z",
+      "actualizada": "2026-12-06T23:24:53.171Z"
+    },
+    {
+      "id": 4,
+      "titulo": "Tarea nueva después de eliminar",
+      "descripcion": "",
+      "prioridad": "media",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:24:53.276Z",
+      "actualizada": "2026-12-06T23:24:53.276Z"
+    },
+    {
+      "id": 5,
+      "titulo": "Título con ñ, tildes y emoji ✅",
+      "descripcion": "",
+      "prioridad": "media",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:24:53.533Z",
+      "actualizada": "2026-12-06T23:24:53.533Z"
+    },
+    {
+      "id": 6,
+      "titulo": "--urgente",
+      "descripcion": "",
+      "prioridad": "media",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:24:53.592Z",
+      "actualizada": "2026-12-06T23:24:53.592Z"
+    }
+  ]
+}
+JSON válido. siguienteId = 7 | tareas = 5 | ids = 1,2,4,5,6
