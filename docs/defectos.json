@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "DEF-01",
+    "titulo": "La CLI no permite crear una tarea cuyo título empieza con \"--\"",
+    "severidad": "baja",
+    "requisito": "RQ-01",
+    "caso": "CM-19 (parte exploratoria)",
+    "detectado": "2026-12-06",
+    "estado": "abierto"
+  },
+  {
+    "id": "DEF-02",
+    "titulo": "Los comandos ver, listar y eliminar ignoran en silencio los argumentos sobrantes",
+    "severidad": "media",
+    "requisito": "RQ-07",
+    "caso": "CM-19 (parte exploratoria)",
+    "detectado": "2026-12-06",
+    "estado": "abierto"
+  }
+]
