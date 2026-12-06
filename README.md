@@ -70,8 +70,17 @@ evidencias/   resultados de las ejecuciones
 | `docs/plan-pruebas.md` y `docs/casos-prueba.md` | Plan y 21 casos (18 automatizados) (Fase C) |
 | `docs/defectos.md` | Registro de defectos y observaciones |
 | `docs/metricas.md` | Métricas calculadas e interpretación (Fase D) |
-| `docs/dictamen.md` | Dictamen, mejoras priorizadas y riesgos residuales (Fase E) |
+| `docs/dictamen.md` | Informe de validación: resumen, contexto, resultados, análisis, recomendaciones y dictamen (Fase E) |
 
 ## Historial
 
 Cada fase tiene sus propios commits; se puede ver con `git log --oneline`.
+
+## Referencias
+
+- International Organization for Standardization & International Electrotechnical Commission. (2011). *ISO/IEC 25010:2011 Systems and software engineering - Systems and software Quality Requirements and Evaluation (SQuaRE) - System and software quality models*. ISO.
+- ISO, IEC & IEEE. (2021a). *ISO/IEC/IEEE 29119-2:2021 Software and systems engineering - Software testing - Part 2: Test processes*. ISO.
+- ISO, IEC & IEEE. (2021b). *ISO/IEC/IEEE 29119-3:2021 Software and systems engineering - Software testing - Part 3: Test documentation*. ISO.
+- ISO, IEC & IEEE. (2022). *ISO/IEC/IEEE 29119-1:2022 Software and systems engineering - Software testing - Part 1: General concepts*. ISO.
+- International Software Testing Qualifications Board. (2024). *Certified Tester Foundation Level syllabus* (Version 4.0.1). https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf
+- Pressman, R. S., & Maxim, B. R. (2020). *Software engineering: A practitioner's approach* (9th ed.). McGraw-Hill Education.

@@ -11,10 +11,18 @@ Los valores salen de `npm run evidencias` (ver `evidencias/metricas.txt`). Las f
 | Casos aprobados | Casos con todas sus pruebas aprobadas | 20 |
 | Porcentaje de casos aprobados | Aprobados / ejecutados | 100 % (20 de 20) |
 | Porcentaje de aprobados sobre lo planificado | Aprobados / planificados | 95.2 % (20 de 21) |
-| Tasa de ejecución | Ejecutados / planificados | 95.2 % (20 de 21) |
+| Tasa de ejecución (avance de ejecución) | Ejecutados / planificados | 95.2 % (20 de 21) |
+| Cumplimiento | Criterios satisfechos / criterios aplicables (CA-1 a CA-5) | 100 % (5 de 5) |
+| Cobertura de requisitos | Requisitos con evidencia / requisitos aplicables (RQ-01 a RQ-10) | 100 % (10 de 10) |
+| Tasa de resolución | Defectos cerrados / defectos registrados | 100 % (2 de 2) |
 | Operaciones básicas cubiertas | Operaciones con al menos un caso aprobado / 4 | 100 % (4 de 4) |
 | Defectos registrados | `docs/defectos.json` | 2 (DEF-01 baja y DEF-02 media) |
 | Defectos abiertos | Estado distinto de cerrado | Crítica 0, alta 0, media 0, baja 0 |
+
+Los nombres de las métricas siguen la tabla de métricas básicas de la Unidad 4 (clase 11). Cada una trae su propia
+precaución: el avance de ejecución no dice que los escenarios críticos hayan pasado, el cumplimiento debe considerar la
+criticidad de cada criterio, la cobertura de requisitos no equivale a profundidad de la prueba y la tasa de resolución
+debe revisar reaperturas (aquí no hubo ninguna).
 
 ## Métrica técnica verificable: cobertura de código
 

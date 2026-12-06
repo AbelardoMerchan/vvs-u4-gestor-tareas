@@ -54,6 +54,23 @@ function calcular() {
     casos.some((c) => c.operacion === op && estados[c.id] === 'aprobado')
   );
 
+  // Cobertura de requisitos: requisitos con evidencia aprobada / requisitos aplicables (RQ-01 a RQ-10).
+  // RQ-10 (mantenibilidad) se evidencia con la cobertura de código, no con un caso.
+  const requisitos = Array.from({ length: 10 }, (_, i) => 'RQ-' + String(i + 1).padStart(2, '0'));
+  const expandir = (texto) => {
+    const m = /^RQ-(\d+) a RQ-(\d+)$/.exec(texto);
+    if (!m) return [texto];
+    const lista = [];
+    for (let i = Number(m[1]); i <= Number(m[2]); i++) lista.push('RQ-' + String(i).padStart(2, '0'));
+    return lista;
+  };
+  const conEvidencia = new Set();
+  for (const c of casos) {
+    if (estados[c.id] === 'aprobado') expandir(c.requisito).forEach((r) => conEvidencia.add(r));
+  }
+  if (cobertura.statements.pct >= 80 && cobertura.lines.pct >= 80) conEvidencia.add('RQ-10');
+  const requisitosSinEvidencia = requisitos.filter((r) => !conEvidencia.has(r));
+
   const severidades = ['crítica', 'alta', 'media', 'baja'];
   const abiertosPorSeveridad = {};
   for (const s of severidades) {
@@ -71,10 +88,16 @@ function calcular() {
     noEjecutados,
     porcentajeAprobadosSobreEjecutados: pct(aprobados, ejecutados),
     porcentajeAprobadosSobrePlanificados: pct(aprobados, planificados),
-    tasaEjecucion: pct(ejecutados, planificados),
+    tasaEjecucion: pct(ejecutados, planificados), // en la Unidad 4 se llama "avance de ejecución"
+    requisitosAplicables: requisitos.length,
+    requisitosConEvidencia: requisitos.length - requisitosSinEvidencia.length,
+    requisitosSinEvidencia,
+    coberturaRequisitos: pct(requisitos.length - requisitosSinEvidencia.length, requisitos.length),
     operacionesCubiertas: operacionesCubiertas.length,
     porcentajeOperacionesCubiertas: pct(operacionesCubiertas.length, operaciones.length),
     defectosRegistrados: defectos.length,
+    defectosCerrados: defectos.filter((d) => d.estado === 'cerrado').length,
+    tasaResolucion: pct(defectos.filter((d) => d.estado === 'cerrado').length, defectos.length),
     defectosAbiertosPorSeveridad: abiertosPorSeveridad,
     cobertura: {
       sentencias: cobertura.statements.pct,
@@ -92,6 +115,9 @@ function calcular() {
     { id: 'CA-4', texto: 'Tasa de ejecución >= 90 %', valor: resultado.tasaEjecucion + ' %', cumple: resultado.tasaEjecucion >= 90 },
     { id: 'CA-5', texto: 'Cobertura de sentencias y líneas >= 80 %', valor: resultado.cobertura.sentencias + ' % / ' + resultado.cobertura.lineas + ' %', cumple: resultado.cobertura.sentencias >= 80 && resultado.cobertura.lineas >= 80 },
   ];
+  const cumplidos = resultado.criterios.filter((c) => c.cumple).length;
+  resultado.cumplimiento = pct(cumplidos, resultado.criterios.length);
+  resultado.criteriosCumplidos = cumplidos;
   return resultado;
 }
 
@@ -103,11 +129,14 @@ function texto(r) {
   l.push('Casos ejecutados: ' + r.ejecutados + ' | aprobados: ' + r.aprobados + ' | fallidos: ' + r.fallidos + ' | no ejecutados: ' + r.noEjecutados);
   l.push('Porcentaje de casos aprobados (sobre ejecutados): ' + r.porcentajeAprobadosSobreEjecutados + ' %');
   l.push('Porcentaje de casos aprobados (sobre planificados): ' + r.porcentajeAprobadosSobrePlanificados + ' %');
-  l.push('Tasa de ejecución (ejecutados / planificados): ' + r.tasaEjecucion + ' %');
+  l.push('Tasa o avance de ejecución (ejecutados / planificados): ' + r.tasaEjecucion + ' %');
+  l.push('Cobertura de requisitos (requisitos con evidencia / aplicables): ' + r.requisitosConEvidencia + ' de ' + r.requisitosAplicables + ' (' + r.coberturaRequisitos + ' %)');
+  l.push('Cumplimiento (criterios satisfechos / aplicables): ' + r.criteriosCumplidos + ' de ' + r.criterios.length + ' (' + r.cumplimiento + ' %)');
   l.push('Operaciones básicas cubiertas: ' + r.operacionesCubiertas + ' de 4 (' + r.porcentajeOperacionesCubiertas + ' %)');
   l.push('');
   const d = r.defectosAbiertosPorSeveridad;
-  l.push('Defectos registrados: ' + r.defectosRegistrados);
+  l.push('Defectos registrados: ' + r.defectosRegistrados + ' | cerrados: ' + r.defectosCerrados);
+  l.push('Tasa de resolución (cerrados / registrados): ' + r.tasaResolucion + ' %');
   l.push('Defectos abiertos por severidad: crítica ' + d['crítica'] + ', alta ' + d.alta + ', media ' + d.media + ', baja ' + d.baja);
   l.push('');
   l.push('Cobertura de código (src/): sentencias ' + r.cobertura.sentencias + ' %, ramas ' + r.cobertura.ramas + ' %, funciones ' + r.cobertura.funciones + ' %, líneas ' + r.cobertura.lineas + ' %');

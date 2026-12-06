@@ -31,9 +31,15 @@
   "porcentajeAprobadosSobreEjecutados": 100,
   "porcentajeAprobadosSobrePlanificados": 95.2,
   "tasaEjecucion": 95.2,
+  "requisitosAplicables": 10,
+  "requisitosConEvidencia": 10,
+  "requisitosSinEvidencia": [],
+  "coberturaRequisitos": 100,
   "operacionesCubiertas": 4,
   "porcentajeOperacionesCubiertas": 100,
   "defectosRegistrados": 2,
+  "defectosCerrados": 2,
+  "tasaResolucion": 100,
   "defectosAbiertosPorSeveridad": {
     "crítica": 0,
     "alta": 0,
@@ -77,5 +83,7 @@
       "valor": "95.18 % / 95.02 %",
       "cumple": true
     }
-  ]
+  ],
+  "cumplimiento": 100,
+  "criteriosCumplidos": 5
 }

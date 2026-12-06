@@ -4,10 +4,13 @@ Casos planificados: 21 (automatizados: 18)
 Casos ejecutados: 20 | aprobados: 20 | fallidos: 0 | no ejecutados: 1
 Porcentaje de casos aprobados (sobre ejecutados): 100 %
 Porcentaje de casos aprobados (sobre planificados): 95.2 %
-Tasa de ejecución (ejecutados / planificados): 95.2 %
+Tasa o avance de ejecución (ejecutados / planificados): 95.2 %
+Cobertura de requisitos (requisitos con evidencia / aplicables): 10 de 10 (100 %)
+Cumplimiento (criterios satisfechos / aplicables): 5 de 5 (100 %)
 Operaciones básicas cubiertas: 4 de 4 (100 %)
 
-Defectos registrados: 2
+Defectos registrados: 2 | cerrados: 2
+Tasa de resolución (cerrados / registrados): 100 %
 Defectos abiertos por severidad: crítica 0, alta 0, media 0, baja 0
 
 Cobertura de código (src/): sentencias 95.18 %, ramas 89.79 %, funciones 97.14 %, líneas 95.02 %
